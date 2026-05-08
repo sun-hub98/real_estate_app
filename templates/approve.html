@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Approve Properties</h1>
+
+{% if properties %}
+    {% for p in properties %}
+    <div style="border:1px solid #ddd; padding:15px; margin:10px 0; border-radius:5px;">
+        <h3>{{ p.title }}</h3>
+        <p>📍 Location: {{ p.location }}</p>
+        <p>💰 Price: {{ p.price }}</p>
+        <p>⏳ Status: {{ p.status }}</p>
+
+        <form method="POST" action="/approve">
+            <input type="hidden" name="prop_id" value="{{ p.id }}">
+            <button type="submit" style="background:green;">
+                Approve
+            </button>
+        </form>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No pending properties!</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>Find Your Dream Property</h1>
+    <p>Browse thousands of properties across Nigeria</p>
+</div>
+
+<div class="container">
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <form method="GET" action="/">
+            <div class="field">
+                <label>Search</label>
+                <input type="text" name="search"
+                placeholder="Search title..."
+                value="{{ search }}">
+            </div>
+            <div class="field">
+                <label>Location</label>
+                <input type="text" name="location"
+                placeholder="Enter location..."
+                value="{{ location }}">
+            </div>
+            <div class="field">
+                <label>Max Price</label>
+                <input type="number" name="max_price"
+                placeholder="Max price..."
+                value="{{ max_price }}">
+            </div>
+            <div class="field">
+                <label>Type</label>
+                <select name="property_type">
+                    <option value="">All Types</option>
+                    <option value="House" {% if property_type == "House" %}selected{% endif %}>House</option>
+                    <option value="Apartment" {% if property_type == "Apartment" %}selected{% endif %}>Apartment</option>
+                    <option value="Land" {% if property_type == "Land" %}selected{% endif %}>Land</option>
+                    <option value="Commercial" {% if property_type == "Commercial" %}selected{% endif %}>Commercial</option>
+                </select>
+            </div>
+            <div>
+                <label>&nbsp;</label>
+                <button type="submit" class="btn">🔍 Search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Property Cards -->
+    {% if properties %}
+    <h2>Available Properties ({{ properties|length }})</h2>
+    <div class="card-grid">
+        {% for p in properties %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' + p.image) }}"
+            alt="{{ p.title }}"
+            onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+            <div class="card-body">
+                <h3>{{ p.title }}</h3>
+                <p>📍 {{ p.location }}</p>
+                <p>🛏️ {{ p.bedrooms }} Bedrooms | 🏠 {{ p.property_type }}</p>
+                {% if p.description %}
+                <p>{{ p.description[:80] }}...</p>
+                {% endif %}
+                <div class="price">₦{{ "{:,}".format(p.price) }}</div>
+                <div class="card-actions">
+                    <a href="/property/{{ p.id }}" class="btn">View Details</a>
+                    {% if current_user.is_authenticated %}
+                    <a href="/favorite/{{ p.id }}" class="btn">❤️ Save</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center; padding:50px;">
+        <h2>No properties found!</h2>
+        <p>Try adjusting your search filters.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="background:white; padding:30px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); max-width:600px; margin:0 auto;">
+        <h1 style="margin-bottom:20px; color:#1a1a2e;">Add Property</h1>
+
+        <form method="POST" action="/add" enctype="multipart/form-data">
+            <label>Title:</label>
+            <input type="text" name="title" required placeholder="e.g. 3 Bedroom Flat">
+
+            <label>Price (₦):</label>
+            <input type="number" name="price" required placeholder="e.g. 500000">
+
+            <label>Location:</label>
+            <input type="text" name="location" required placeholder="e.g. Lagos">
+
+            <label>Bedrooms:</label>
+            <input type="number" name="bedrooms" required placeholder="e.g. 3">
+
+            <label>Property Type:</label>
+            <select name="property_type">
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Land">Land</option>
+                <option value="Commercial">Commercial</option>
+            </select>
+
+            <label>Description:</label>
+            <textarea name="description" rows="4"
+            placeholder="Describe the property..."></textarea>
+
+            <label>Property Image:</label>
+            <input type="file" name="image" accept="image/*">
+
+            <button type="submit" class="btn" style="width:100%; padding:12px;">
+                Add Property
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

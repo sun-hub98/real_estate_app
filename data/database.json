@@ -1,0 +1,43 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "alice",
+            "email": "alice@gamail.com",
+            "role": "buyer"
+        },
+        {
+            "id": 2,
+            "name": "alice",
+            "email": "alice@gmail.com",
+            "role": "buyer"
+        }
+    ],
+    "properties": [
+        {
+            "id": 1,
+            "title": "2 bedroom flat",
+            "price": 60000,
+            "location": "lagos",
+            "owner_id": 1,
+            "status": "approved"
+        },
+        {
+            "id": 2,
+            "title": "4 bedroom flat",
+            "price": 6000,
+            "location": "lagos",
+            "owner_id": 1,
+            "status": "pending"
+        },
+        {
+            "id": 3,
+            "title": "Mr",
+            "price": 700000,
+            "location": "Lagos",
+            "owner_id": 1,
+            "status": "approved"
+        }
+    ],
+    "favorites": []
+}

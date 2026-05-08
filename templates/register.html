@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="background:white; padding:30px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); max-width:400px; margin:0 auto;">
+        <h1 style="margin-bottom:20px; color:#1a1a2e;">Register</h1>
+
+        <form method="POST" action="/register">
+            <label>Name:</label>
+            <input type="text" name="name" required placeholder="Enter your name">
+
+            <label>Email:</label>
+            <input type="email" name="email" required placeholder="Enter your email">
+
+            <label>Password:</label>
+            <input type="password" name="password" required placeholder="Enter your password">
+
+            <label>Role:</label>
+            <select name="role">
+                <option value="buyer">Buyer</option>
+                <option value="seller">Seller</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit" class="btn" style="width:100%; padding:12px;">
+                Register
+            </button>
+        </form>
+
+        <p style="margin-top:15px; text-align:center;">
+            Already have an account?
+            <a href="/login" style="color:#1a1a2e; font-weight:bold;">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
