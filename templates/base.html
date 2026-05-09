@@ -54,6 +54,7 @@
                 {% if current_user.role == "admin" %}
                     <a href="/approve">Approve</a>
                 {% endif %}
+                <a href="/inbox">📬 Inbox</a>
                 <a href="/logout">Logout ({{ current_user.name }})</a>
             {% else %}
                 <a href="/login">Login</a>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="background:white; padding:30px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); max-width:600px; margin:0 auto;">
+        <h1 style="color:#1a1a2e; margin-bottom:5px;">Contact Agent</h1>
+        <p style="color:#666; margin-bottom:20px;">
+            Sending message about: <strong>{{ prop.title }}</strong><br>
+            To: <strong>{{ receiver.name }}</strong>
+        </p>
+
+        <form method="POST">
+            <label>Your Message:</label>
+            <textarea name="content" rows="5" required
+            placeholder="Hi, I am interested in this property..."></textarea>
+
+            <button type="submit" class="btn" style="width:100%; padding:12px;">
+                📨 Send Message
+            </button>
+        </form>
+
+        <p style="margin-top:15px;">
+            <a href="/property/{{ prop.id }}" style="color:#1a1a2e;">← Back to Property</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 style="color:#1a1a2e; margin-bottom:20px;">📬 My Inbox</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+        <div style="background:white; padding:20px; margin-bottom:15px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <strong style="color:#1a1a2e;">From: {{ message.sender.name }}</strong>
+                <span style="color:#999; font-size:13px;">{{ message.created_at.strftime('%b %d, %Y %H:%M') }}</span>
+            </div>
+            <p style="color:#666; margin-bottom:10px;">
+                Property: <strong>{{ message.property.title }}</strong>
+            </p>
+            <p style="color:#333;">{{ message.content }}</p>
+            <div style="margin-top:10px;">
+                <a href="/send_message/{{ message.property_id }}/{{ message.sender_id }}"
+                class="btn" style="font-size:13px; padding:8px 15px;">
+                    Reply
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align:center; padding:50px; background:white; border-radius:10px;">
+            <h2>No messages yet!</h2>
+            <p style="color:#666;">When buyers contact you, messages will appear here.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,3 +1,4 @@
+from models.message import Message
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from models.user import db, User
@@ -161,6 +162,47 @@ def favorite(prop_id):
         flash(f"{prop.title} added to favorites!")
     return redirect(url_for("index"))
 
+
+
+@app.route("/send_message/<int:prop_id>/<int:receiver_id>", methods=["GET", "POST"])
+@login_required
+def send_message(prop_id, receiver_id):
+    prop = db.session.get(Property, prop_id)
+    receiver = db.session.get(User, receiver_id)
+
+    if request.method == "POST":
+        content = request.form["content"]
+        message = Message(
+            sender_id=current_user.id,
+            receiver_id=receiver_id,
+            property_id=prop_id,
+            content=content
+        )
+        db.session.add(message)
+        db.session.commit()
+        flash("Message sent successfully!")
+        return redirect(url_for("property_detail", prop_id=prop_id))
+
+    return render_template("send_message.html", prop=prop, receiver=receiver)
+
+
+@app.route("/inbox")
+@login_required
+def inbox():
+    messages = Message.query.filter_by(
+        receiver_id=current_user.id
+    ).order_by(Message.created_at.desc()).all()
+
+    for message in messages:
+        message.is_read = True
+    db.session.commit()
+
+    unread_count = Message.query.filter_by(
+        receiver_id=current_user.id,
+        is_read=False
+    ).count()
+
+    return render_template("inbox.html", messages=messages, unread_count=unread_count)
 
 with app.app_context():
     db.create_all()
